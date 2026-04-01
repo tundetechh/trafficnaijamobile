@@ -1,0 +1,470 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:var(--color-background-tertiary);padding:2rem 1rem;}
+.wrap{max-width:1100px;margin:0 auto;}
+.screen-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
+.tab{padding:8px 18px;border-radius:100px;border:1.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.18s;}
+.tab.active{background:#E8312A;border-color:#E8312A;color:#fff;}
+.screens-row{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;align-items:flex-start;}
+.phone-frame{width:280px;background:#0A0A0A;border-radius:40px;border:2px solid #2a2a2a;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);flex-shrink:0;}
+.phone-top{background:#0A0A0A;padding:10px 0 0;display:flex;justify-content:center;}
+.notch{width:80px;height:22px;background:#000;border-radius:0 0 14px 14px;}
+.screen{background:#111;min-height:560px;position:relative;overflow:hidden;}
+
+.s-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;background:#111;}
+.s-title{color:#fff;font-size:15px;font-weight:700;letter-spacing:-0.3px;}
+.s-sub{color:rgba(255,255,255,0.4);font-size:10px;margin-top:1px;}
+.s-icon{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.live-dot{width:7px;height:7px;background:#22C55E;border-radius:50%;display:inline-block;margin-right:5px;animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.map-area{width:100%;height:200px;background:#1a1f2e;position:relative;overflow:hidden;}
+.map-grid line{stroke:rgba(255,255,255,0.04);}
+.road{stroke-linecap:round;}
+.pill-overlay{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:5px 14px;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.pill-overlay span{color:#fff;font-size:11px;font-weight:600;}
+
+.section-label{color:rgba(255,255,255,0.35);font-size:10px;font-weight:700;letter-spacing:1px;padding:10px 16px 5px;text-transform:uppercase;}
+.alert-strip{margin:0 12px 8px;background:rgba(232,49,42,0.12);border:1px solid rgba(232,49,42,0.25);border-radius:14px;padding:11px 13px;}
+.alert-strip-top{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.alert-badge{background:#E8312A;color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.3px;}
+.alert-road{color:#fff;font-size:12px;font-weight:600;}
+.alert-detail{color:rgba(255,255,255,0.5);font-size:10px;line-height:1.5;}
+
+.route-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px;}
+.rc{background:#1a1a1a;border-radius:13px;padding:11px;border:1px solid rgba(255,255,255,0.06);}
+.rc-label{color:rgba(255,255,255,0.38);font-size:9px;margin-bottom:4px;}
+.rc-val{color:#fff;font-size:15px;font-weight:700;}
+.rc-val.red{color:#FF6B6B;}
+.rc-val.grn{color:#4ade80;}
+.rc-val.amb{color:#FCD34D;}
+.rc-sub{color:rgba(255,255,255,0.35);font-size:9px;margin-top:2px;}
+
+.route-list{padding:0 12px;}
+.route-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.route-item:last-child{border-bottom:none;}
+.ri-left{display:flex;align-items:center;gap:9px;}
+.ri-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.ri-name{color:#fff;font-size:12px;font-weight:500;}
+.ri-meta{color:rgba(255,255,255,0.35);font-size:9px;margin-top:1px;}
+.status-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.tag-red{background:rgba(232,49,42,0.18);color:#FF6B6B;}
+.tag-grn{background:rgba(34,197,94,0.18);color:#4ade80;}
+.tag-amb{background:rgba(251,191,36,0.18);color:#FCD34D;}
+
+.bottom-nav{display:flex;background:#0d0d0d;border-top:1px solid rgba(255,255,255,0.07);padding:8px 0 4px;}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+.bn-icon{font-size:16px;}
+.bn-label{color:rgba(255,255,255,0.35);font-size:9px;}
+.bn-item.active .bn-label{color:#E8312A;}
+.bn-active-bar{width:20px;height:2px;background:#E8312A;border-radius:2px;margin-bottom:2px;}
+
+.depart-block{margin:8px 12px;background:#1a1a1a;border-radius:14px;padding:13px;border:1px solid rgba(255,255,255,0.07);}
+.db-title{color:rgba(255,255,255,0.5);font-size:10px;margin-bottom:6px;}
+.db-time{color:#fff;font-size:22px;font-weight:700;letter-spacing:-1px;}
+.db-sub{color:rgba(255,255,255,0.4);font-size:10px;margin-top:2px;}
+.db-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:10px;overflow:hidden;}
+.db-bar-fill{height:100%;background:#E8312A;border-radius:2px;width:65%;}
+
+.report-btn{margin:8px 12px;background:rgba(232,49,42,0.1);border:1px solid rgba(232,49,42,0.2);border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.rb-left{display:flex;align-items:center;gap:9px;}
+.rb-icon{font-size:18px;}
+.rb-title{color:#fff;font-size:12px;font-weight:600;}
+.rb-sub{color:rgba(255,255,255,0.4);font-size:10px;}
+.rb-arrow{color:rgba(255,255,255,0.25);font-size:16px;}
+
+.community-post{margin:4px 12px 8px;background:#1a1a1a;border-radius:13px;padding:11px;border:1px solid rgba(255,255,255,0.06);}
+.cp-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.cp-avatar{width:28px;height:28px;border-radius:50%;background:rgba(232,49,42,0.2);display:flex;align-items:center;justify-content:center;color:#FF6B6B;font-size:10px;font-weight:700;}
+.cp-name{color:#fff;font-size:11px;font-weight:600;}
+.cp-time{color:rgba(255,255,255,0.3);font-size:9px;}
+.cp-text{color:rgba(255,255,255,0.65);font-size:11px;line-height:1.5;margin-bottom:7px;}
+.cp-actions{display:flex;gap:10px;}
+.cp-act{background:rgba(255,255,255,0.06);border-radius:100px;padding:3px 10px;color:rgba(255,255,255,0.45);font-size:10px;display:flex;align-items:center;gap:4px;}
+.cp-act.confirm{background:rgba(34,197,94,0.12);color:#4ade80;}
+
+.profile-header{padding:20px 16px 12px;display:flex;align-items:center;gap:13px;}
+.profile-avatar{width:54px;height:54px;border-radius:50%;background:rgba(232,49,42,0.15);display:flex;align-items:center;justify-content:center;color:#FF6B6B;font-size:18px;font-weight:700;border:2px solid rgba(232,49,42,0.3);}
+.profile-name{color:#fff;font-size:15px;font-weight:700;}
+.profile-city{color:rgba(255,255,255,0.4);font-size:11px;margin-top:2px;}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 10px;}
+.ps{background:#1a1a1a;border-radius:12px;padding:10px;text-align:center;border:1px solid rgba(255,255,255,0.06);}
+.ps-num{color:#fff;font-size:16px;font-weight:700;}
+.ps-label{color:rgba(255,255,255,0.35);font-size:9px;margin-top:2px;}
+.pref-row{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.pref-name{color:#fff;font-size:12px;}
+.pref-val{color:rgba(255,255,255,0.4);font-size:11px;}
+.toggle{width:34px;height:19px;background:#E8312A;border-radius:100px;position:relative;}
+.toggle-off{background:rgba(255,255,255,0.15);}
+.toggle::after{content:'';position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;right:2px;transition:right 0.2s;}
+.toggle.toggle-off::after{right:17px;}
+
+.screen-group{display:none;}
+.screen-group.visible{display:flex;}
+</style>
+
+<div class="wrap">
+<div class="screen-tabs" id="tabs">
+  <button class="tab active" data-screen="home">Home</button>
+  <button class="tab" data-screen="map">Live map</button>
+  <button class="tab" data-screen="depart">When to leave</button>
+  <button class="tab" data-screen="community">Community</button>
+  <button class="tab" data-screen="profile">Profile</button>
+</div>
+
+<div id="home" class="screen-group visible screens-row">
+  <div class="phone-frame">
+    <div class="phone-top"><div class="notch"></div></div>
+    <div class="screen">
+      <div class="s-header">
+        <div>
+          <div class="s-title">Good morning, Emeka</div>
+          <div class="s-sub"><span class="live-dot"></span>Lagos · Live updates on</div>
+        </div>
+        <div class="s-icon">&#128276;</div>
+      </div>
+
+      <div class="alert-strip">
+        <div class="alert-strip-top">
+          <span class="alert-badge">CRITICAL</span>
+          <span style="color:rgba(255,255,255,0.4);font-size:9px;">2 min ago</span>
+        </div>
+        <div class="alert-road">Third Mainland Bridge — Standstill</div>
+        <div class="alert-detail">Heavy jam from Adeniji Adele. Delay: 55–70 min. Try Carter Bridge or Eko Bridge instead.</div>
+      </div>
+
+      <div class="section-label">My routes</div>
+      <div class="route-cards">
+        <div class="rc">
+          <div class="rc-label">Home &#8594; VI</div>
+          <div class="rc-val red">68 min</div>
+          <div class="rc-sub">Usually 25 min</div>
+        </div>
+        <div class="rc">
+          <div class="rc-label">Home &#8594; Ikeja</div>
+          <div class="rc-val grn">18 min</div>
+          <div class="rc-sub">Clear today</div>
+        </div>
+        <div class="rc">
+          <div class="rc-label">VI &#8594; Airport</div>
+          <div class="rc-val amb">41 min</div>
+          <div class="rc-sub">Moderate traffic</div>
+        </div>
+        <div class="rc">
+          <div class="rc-label">Home &#8594; Lekki</div>
+          <div class="rc-val red">52 min</div>
+          <div class="rc-sub">Lekki-Epe slow</div>
+        </div>
+      </div>
+
+      <div class="section-label">Bridge status</div>
+      <div class="route-list">
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FF6B6B;"></div><div><div class="ri-name">Third Mainland</div><div class="ri-meta">Adeniji &#8594; Lagos Island</div></div></div>
+          <span class="status-tag tag-red">Standstill</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#4ade80;"></div><div><div class="ri-name">Eko Bridge</div><div class="ri-meta">Island &#8594; Apapa</div></div></div>
+          <span class="status-tag tag-grn">Clear</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FCD34D;"></div><div><div class="ri-name">Carter Bridge</div><div class="ri-meta">Island &#8594; Mainland</div></div></div>
+          <span class="status-tag tag-amb">Moderate</span>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bn-item active"><div class="bn-active-bar"></div><div class="bn-icon">&#127968;</div><div class="bn-label" style="color:#E8312A;">Home</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128506;</div><div class="bn-label">Map</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128336;</div><div class="bn-label">Depart</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128483;</div><div class="bn-label">Community</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128100;</div><div class="bn-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="map" class="screen-group screens-row">
+  <div class="phone-frame">
+    <div class="phone-top"><div class="notch"></div></div>
+    <div class="screen">
+      <div class="s-header">
+        <div>
+          <div class="s-title">Live traffic map</div>
+          <div class="s-sub"><span class="live-dot"></span>Lagos Island &amp; Mainland</div>
+        </div>
+        <div class="s-icon" style="font-size:14px;">&#9881;</div>
+      </div>
+
+      <div class="map-area">
+        <svg width="100%" height="200" viewBox="0 0 280 200">
+          <rect width="280" height="200" fill="#1a1f2e"/>
+          <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="80" x2="280" y2="80" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="120" x2="280" y2="120" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="160" x2="280" y2="160" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="70" y1="0" x2="70" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="140" y1="0" x2="140" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="210" y1="0" x2="210" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <path d="M20,80 Q80,60 140,70 Q200,80 260,60" stroke="#FF6B6B" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M20,110 Q80,100 140,105 Q200,110 260,100" stroke="#FCD34D" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M20,140 Q80,130 140,135 Q200,125 260,130" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M140,20 Q145,80 140,140 Q135,180 140,200" stroke="#FCD34D" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M80,20 Q85,80 80,140" stroke="#FF6B6B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="140" cy="100" r="12" fill="rgba(232,49,42,0.25)" stroke="#E8312A" stroke-width="1.5"/>
+          <circle cx="140" cy="100" r="5" fill="#E8312A"/>
+          <text x="148" y="96" fill="rgba(255,255,255,0.8)" font-size="9" font-weight="600">You</text>
+          <rect x="8" y="158" width="56" height="34" rx="6" fill="rgba(10,10,10,0.8)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+          <circle cx="16" cy="168" r="4" fill="#FF6B6B"/>
+          <text x="24" y="171" fill="rgba(255,255,255,0.7)" font-size="8">Jammed</text>
+          <circle cx="16" cy="180" r="4" fill="#FCD34D"/>
+          <text x="24" y="183" fill="rgba(255,255,255,0.7)" font-size="8">Slow</text>
+          <circle cx="46" cy="168" r="4" fill="#4ade80"/>
+          <text x="54" y="171" fill="rgba(255,255,255,0.7)" font-size="8">Clear</text>
+        </svg>
+        <div class="pill-overlay">
+          <span class="live-dot"></span>
+          <span>140 routes monitored</span>
+        </div>
+      </div>
+
+      <div class="section-label">Nearby incidents</div>
+      <div class="route-list" style="padding:0 12px;">
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FF6B6B;"></div><div><div class="ri-name">Accident — Lekki Phase 1</div><div class="ri-meta">Reported 8 min ago · 14 confirms</div></div></div>
+          <span class="status-tag tag-red">Active</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FCD34D;"></div><div><div class="ri-name">LASTMA checkpoint — Oshodi</div><div class="ri-meta">Reported 22 min ago · 6 confirms</div></div></div>
+          <span class="status-tag tag-amb">Ongoing</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#4ade80;"></div><div><div class="ri-name">Flooding cleared — Ojuelegba</div><div class="ri-meta">Resolved 10 min ago</div></div></div>
+          <span class="status-tag tag-grn">Resolved</span>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bn-item"><div class="bn-icon">&#127968;</div><div class="bn-label">Home</div></div>
+        <div class="bn-item active"><div class="bn-active-bar"></div><div class="bn-icon">&#128506;</div><div class="bn-label" style="color:#E8312A;">Map</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128336;</div><div class="bn-label">Depart</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128483;</div><div class="bn-label">Community</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128100;</div><div class="bn-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="depart" class="screen-group screens-row">
+  <div class="phone-frame">
+    <div class="phone-top"><div class="notch"></div></div>
+    <div class="screen">
+      <div class="s-header">
+        <div>
+          <div class="s-title">When to leave</div>
+          <div class="s-sub">Smart departure planner</div>
+        </div>
+      </div>
+
+      <div class="depart-block">
+        <div class="db-title">Latest safe departure for VI</div>
+        <div class="db-time">6:42 AM</div>
+        <div class="db-sub">If you leave after 7:10, expect 65+ min delay</div>
+        <div class="db-bar"><div class="db-bar-fill"></div></div>
+      </div>
+
+      <div class="section-label">Today's departure windows</div>
+      <div class="route-list" style="padding:0 12px;">
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#4ade80;"></div><div><div class="ri-name">Leave now — 6:30 AM</div><div class="ri-meta">Estimated 22 min to VI</div></div></div>
+          <span class="status-tag tag-grn">Best</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FCD34D;"></div><div><div class="ri-name">7:00–7:30 AM</div><div class="ri-meta">Estimated 38–50 min</div></div></div>
+          <span class="status-tag tag-amb">OK</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#FF6B6B;"></div><div><div class="ri-name">7:30–9:30 AM</div><div class="ri-meta">Estimated 60–90 min</div></div></div>
+          <span class="status-tag tag-red">Avoid</span>
+        </div>
+        <div class="route-item">
+          <div class="ri-left"><div class="ri-dot" style="background:#4ade80;"></div><div><div class="ri-name">After 10:00 AM</div><div class="ri-meta">Estimated 20–28 min</div></div></div>
+          <span class="status-tag tag-grn">Clear</span>
+        </div>
+      </div>
+
+      <div class="section-label">Historical pattern — Home &#8594; VI</div>
+      <div style="padding:0 12px 8px;">
+        <div style="background:#1a1a1a;border-radius:13px;padding:12px;border:1px solid rgba(255,255,255,0.06);">
+          <svg width="100%" height="60" viewBox="0 0 230 60">
+            <polyline points="0,50 20,45 40,30 60,10 80,8 100,15 120,40 140,48 160,35 180,20 200,18 220,22" fill="none" stroke="#E8312A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="59" fill="rgba(255,255,255,0.3)" font-size="8">5AM</text>
+            <text x="55" y="59" fill="rgba(255,255,255,0.3)" font-size="8">7AM</text>
+            <text x="110" y="59" fill="rgba(255,255,255,0.3)" font-size="8">9AM</text>
+            <text x="165" y="59" fill="rgba(255,255,255,0.3)" font-size="8">11AM</text>
+          </svg>
+          <div style="color:rgba(255,255,255,0.35);font-size:9px;margin-top:4px;">Peak congestion 7–9:30 AM every weekday</div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bn-item"><div class="bn-icon">&#127968;</div><div class="bn-label">Home</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128506;</div><div class="bn-label">Map</div></div>
+        <div class="bn-item active"><div class="bn-active-bar"></div><div class="bn-icon">&#128336;</div><div class="bn-label" style="color:#E8312A;">Depart</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128483;</div><div class="bn-label">Community</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128100;</div><div class="bn-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="community" class="screen-group screens-row">
+  <div class="phone-frame">
+    <div class="phone-top"><div class="notch"></div></div>
+    <div class="screen">
+      <div class="s-header">
+        <div>
+          <div class="s-title">Community</div>
+          <div class="s-sub">Lagos Island &amp; Mainland threads</div>
+        </div>
+        <div class="s-icon" style="font-size:14px;">&#9998;</div>
+      </div>
+
+      <div class="report-btn">
+        <div class="rb-left">
+          <div class="rb-icon">&#128204;</div>
+          <div>
+            <div class="rb-title">Report an incident</div>
+            <div class="rb-sub">Accident, checkpoint, flooding, go-slow</div>
+          </div>
+        </div>
+        <div class="rb-arrow">&#8250;</div>
+      </div>
+
+      <div class="section-label">Recent reports</div>
+
+      <div class="community-post">
+        <div class="cp-top">
+          <div class="cp-avatar">AK</div>
+          <div>
+            <div class="cp-name">Adaeze K.</div>
+            <div class="cp-time">4 min ago · Third Mainland</div>
+          </div>
+        </div>
+        <div class="cp-text">Guys the bridge is not moving at all from Adeniji side. I've been here 30 minutes. Take Carter Bridge abeg.</div>
+        <div class="cp-actions">
+          <div class="cp-act confirm">&#10003; Confirm (18)</div>
+          <div class="cp-act">&#10005; Dispute (1)</div>
+        </div>
+      </div>
+
+      <div class="community-post">
+        <div class="cp-top">
+          <div class="cp-avatar" style="background:rgba(245,166,35,0.2);color:#FCD34D;">EM</div>
+          <div>
+            <div class="cp-name">Emeka M.</div>
+            <div class="cp-time">11 min ago · Lekki-Epe</div>
+          </div>
+        </div>
+        <div class="cp-text">LASTMA doing stop-and-check at Lekki Phase 1 roundabout. Moving but slow. Give yourself extra 15 mins.</div>
+        <div class="cp-actions">
+          <div class="cp-act confirm">&#10003; Confirm (9)</div>
+          <div class="cp-act">&#10005; Dispute (0)</div>
+        </div>
+      </div>
+
+      <div class="community-post">
+        <div class="cp-top">
+          <div class="cp-avatar" style="background:rgba(34,197,94,0.15);color:#4ade80;">FO</div>
+          <div>
+            <div class="cp-name">Funke O.</div>
+            <div class="cp-time">19 min ago · Eko Bridge</div>
+          </div>
+        </div>
+        <div class="cp-text">Eko Bridge moving fine o! Just came through now. No wahala. This is your sign to use it instead of Third Mainland.</div>
+        <div class="cp-actions">
+          <div class="cp-act confirm">&#10003; Confirm (23)</div>
+          <div class="cp-act">&#10005; Dispute (2)</div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bn-item"><div class="bn-icon">&#127968;</div><div class="bn-label">Home</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128506;</div><div class="bn-label">Map</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128336;</div><div class="bn-label">Depart</div></div>
+        <div class="bn-item active"><div class="bn-active-bar"></div><div class="bn-icon">&#128483;</div><div class="bn-label" style="color:#E8312A;">Community</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128100;</div><div class="bn-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="profile" class="screen-group screens-row">
+  <div class="phone-frame">
+    <div class="phone-top"><div class="notch"></div></div>
+    <div class="screen">
+      <div class="profile-header">
+        <div class="profile-avatar">EO</div>
+        <div>
+          <div class="profile-name">Emeka Okafor</div>
+          <div class="profile-city">Lagos · Member since Jan 2025</div>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div class="ps"><div class="ps-num">42<span style="font-size:10px;color:rgba(255,255,255,0.4)">m</span></div><div class="ps-label">Saved today</div></div>
+        <div class="ps"><div class="ps-num">6.2<span style="font-size:10px;color:rgba(255,255,255,0.4)">h</span></div><div class="ps-label">Saved this week</div></div>
+        <div class="ps"><div class="ps-num">38</div><div class="ps-label">Reports made</div></div>
+      </div>
+
+      <div class="section-label">Preferences</div>
+
+      <div class="pref-row">
+        <div class="pref-name">Pre-departure alerts</div>
+        <div class="toggle"></div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-name">Alert me this early</div>
+        <div class="pref-val">20 min before</div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-name">Data saver mode</div>
+        <div class="toggle toggle-off"></div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-name">Community notifications</div>
+        <div class="toggle"></div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-name">My city</div>
+        <div class="pref-val">Lagos</div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-name">Weekly commute report</div>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="bn-item"><div class="bn-icon">&#127968;</div><div class="bn-label">Home</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128506;</div><div class="bn-label">Map</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128336;</div><div class="bn-label">Depart</div></div>
+        <div class="bn-item"><div class="bn-icon">&#128483;</div><div class="bn-label">Community</div></div>
+        <div class="bn-item active"><div class="bn-active-bar"></div><div class="bn-icon">&#128100;</div><div class="bn-label" style="color:#E8312A;">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const groups = document.querySelectorAll('.screen-group');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    groups.forEach(g => g.classList.remove('visible'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.screen).classList.add('visible');
+  });
+});
+</script>
